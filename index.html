@@ -54,6 +54,9 @@
         id="progress-track">
         <span id="progress-fill"></span>
       </div>
+      <div class="question-pokeball" aria-hidden="true">
+        <img src="assets/icons/pokeball2.png" alt="">
+      </div>
       <div class="question-content" id="question-content" aria-live="polite">
         <div class="question-heading">
           <p id="question-kicker" class="eyebrow"><span class="eyebrow-line"></span> YOUR LIFESTYLE</p>
@@ -71,30 +74,37 @@
       </nav>
     </section>
 
-    <section id="result-screen" class="screen result-screen" aria-labelledby="result-title" hidden>
+    <section id="result-screen" class="screen result-screen" aria-labelledby="result-car-name" hidden>
       <div class="result-topline">
         <p class="eyebrow"><span class="eyebrow-line"></span> YOUR ELECTRIC MATCH</p>
         <button id="restart-button-top" class="text-button" type="button">↻ <span>Start over</span></button>
       </div>
       <div class="result-layout">
-        <div class="result-visual">
-          <div class="result-glow"></div>
-          <img id="result-pokemon" class="result-pokemon" alt="">
-          <div class="result-sticker"><span>YOUR</span><strong>match</strong><span>FOUND!</span></div>
-          <img id="result-fireworks" class="result-fireworks" src="assets/branding/fireworks.png" alt="" aria-hidden="true">
-        </div>
-        <div class="result-main">
-          <p id="result-pokemon-name" class="result-pokemon-name"></p>
-          <h1 id="result-title"></h1>
-          <p id="result-description" class="result-description"></p>
-          <div class="matched-car">
-            <div class="car-copy">
-              <span class="car-label">YOUR BYD MATCH</span>
-              <h2 id="result-car-name"></h2>
-              <p id="result-car-note"></p>
+        <div class="result-art-column">
+          <div class="result-visual">
+            <img id="result-pokemon" class="result-pokemon" alt="">
+            <div class="result-fireworks" aria-hidden="true">
+              <img class="firework firework-one" src="assets/branding/fireworks1.png" alt="" loading="lazy" decoding="async">
+              <img class="firework firework-two" src="assets/branding/fireworks2.png" alt="" loading="lazy" decoding="async">
+              <img class="firework firework-three" src="assets/branding/fireworks3.png" alt="" loading="lazy" decoding="async">
+              <img class="firework firework-four" src="assets/branding/fireworks4.png" alt="" loading="lazy" decoding="async">
+              <img class="firework firework-five" src="assets/branding/fireworks5.png" alt="" loading="lazy" decoding="async">
+              <img class="firework firework-six" src="assets/branding/fireworks6.png" alt="" loading="lazy" decoding="async">
             </div>
+          </div>
+          <div class="matched-car">
             <img id="result-car" alt="">
           </div>
+        </div>
+        <div class="result-main">
+          <div class="result-car-heading">
+            <span class="car-label">YOUR BYD MATCH</span>
+            <h1 id="result-car-name" class="car-model-name"></h1>
+            <p id="result-car-note" class="car-note"></p>
+          </div>
+          <p id="result-pokemon-name" class="result-pokemon-name"></p>
+          <h2 id="result-title"></h2>
+          <p id="result-description" class="result-description"></p>
           <div class="ev-insight">
             <div class="insight-icon" aria-hidden="true">⚡</div>
             <div>

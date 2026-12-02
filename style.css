@@ -5,6 +5,7 @@
   --blue: #498EC7;
   --white: #EFEFEF;
   --light-blue: #8DCAFF;
+  --progress-gradient: linear-gradient(90deg, #3269B2 0%, #57B0DE 100%);
   --page-gutter: clamp(22px, 6vw, 94px);
   --ink: var(--white);
   --muted: rgba(239, 239, 239, .7);
@@ -70,7 +71,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--lime); outline-
 .header-tag, .eyebrow, .question-count, .progress-label, .car-label, .insight-label {
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
 }
 
 .header-tag { display: inline-flex; align-items: center; gap: 9px; color: var(--navy); }
@@ -103,7 +104,7 @@ h1, h2, p { margin-top: 0; }
   font-family: "Ubuntu", system-ui, sans-serif;
   font-size: clamp(56px, 7.3vw, 96px);
   font-weight: 700;
-  letter-spacing: -.075em;
+  letter-spacing: -.035em;
   line-height: .96;
 }
 
@@ -115,37 +116,38 @@ h1, h2, p { margin-top: 0; }
 .welcome-intro { max-width: 440px; margin-bottom: 23px; color: rgba(239, 239, 239, .82); font-size: clamp(14px, 1.25vw, 17px); line-height: 1.7; }
 .welcome-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 26px; color: var(--white); font-size: 12px; font-weight: 600; }
 .meta-icon { margin-right: 7px; color: var(--yellow); }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 13px; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 13px; font-size: 13px; font-weight: 800; letter-spacing: .025em; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
 .button:hover:not(:disabled) { transform: translateY(-2px); }
 .button:active:not(:disabled) { transform: translateY(0) scale(.98); }
 .button-primary { color: var(--navy); background: var(--yellow); box-shadow: 0 9px 26px rgba(255, 202, 5, .16); }
 .button-primary:hover:not(:disabled) { background: var(--light-blue); box-shadow: 0 12px 30px rgba(141, 202, 255, .28); }
 .button-primary:disabled { color: rgba(239, 239, 239, .48); background: rgba(73, 142, 199, .32); box-shadow: none; cursor: not-allowed; opacity: .65; }
-.button-start { min-width: 186px; min-height: 55px; border-radius: 15px; font-size: 15px; }
+.button-start { min-width: 186px; min-height: 55px; border-radius: 15px; font-size: 15px; letter-spacing: .04em; }
 .button-arrow { font-size: 19px; line-height: 1; }
 .micro-copy { margin: 13px 0 0; color: rgba(239, 239, 239, .6); font-size: 11px; }
 
 .welcome-art {
   position: relative;
-  min-height: clamp(350px, 42vw, 470px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  width: 100%;
+  min-width: 0;
+  height: clamp(350px, 38vw, 460px);
   overflow: hidden;
   isolation: isolate;
   border-radius: 26px;
-  background: #fff;
+  background: var(--progress-gradient);
   box-shadow: 0 24px 64px rgba(7, 22, 38, .2);
 }
 .welcome-pokemon {
-  position: absolute;
-  bottom: 0;
-  width: 45%;
-  height: 96%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   object-fit: contain;
   object-position: center bottom;
-  mix-blend-mode: multiply;
 }
-.welcome-squirtle { left: 0; z-index: 2; }
-.welcome-mudkip { left: 27.5%; z-index: 3; }
-.welcome-lapras { left: 55%; z-index: 1; }
 
 .site-footer { justify-content: center; gap: 10px; min-height: 24px; color: rgba(239, 239, 239, .55); font-size: 10px; letter-spacing: .07em; }
 .footer-divider { color: var(--yellow); }
@@ -157,11 +159,25 @@ h1, h2, p { margin-top: 0; }
 .question-count { margin: 0; color: var(--white); text-align: center; }
 .question-count span { color: rgba(239, 239, 239, .58); }
 .progress-label { color: var(--lime); text-align: right; }
-.progress-track { position: relative; height: 10px; margin: 12px 0 clamp(22px, 4vh, 44px); overflow: hidden; border: 1px solid rgba(141, 202, 255, .26); border-radius: 99px; background: rgba(23, 46, 70, .8); }
-.progress-track > span { position: absolute; inset: 0 auto 0 0; width: 14.285%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--yellow)); box-shadow: 0 0 16px rgba(255, 202, 5, .28); transition: width .4s ease; }
+.progress-track { position: relative; height: 10px; margin: 12px 0 8px; overflow: hidden; border: 1px solid rgba(141, 202, 255, .26); border-radius: 99px; background: rgba(23, 46, 70, .8); }
+.progress-track > span { position: absolute; inset: 0 auto 0 0; width: 14.285%; border-radius: inherit; background: var(--progress-gradient); transition: width .4s ease; }
+.question-pokeball {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  place-items: start center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(7, 22, 38, .18);
+  animation: pokeball-shake 2.6s ease-in-out infinite;
+}
+.question-pokeball img { display: block; width: 40px; height: auto; transform: translateY(2px); }
 .question-content { flex: 1; }
 .question-heading { margin-bottom: clamp(18px, 3vh, 28px); }
-.question-heading h2 { margin: 11px 0 5px; font-family: "Ubuntu", system-ui, sans-serif; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.1; }
+.question-heading h2 { margin: 11px 0 5px; font-family: "Ubuntu", system-ui, sans-serif; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.1; }
 .question-subtitle { min-height: 18px; margin: 0; color: rgba(239, 239, 239, .68); font-size: 13px; }
 .answer-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .answer-card {
@@ -173,48 +189,54 @@ h1, h2, p { margin-top: 0; }
   border: 1px solid rgba(141, 202, 255, .24);
   border-radius: 18px;
   color: var(--ink);
-  background: linear-gradient(145deg, rgba(73, 142, 199, .2), rgba(23, 46, 70, .82));
+  background: rgba(73, 142, 199, .16);
   text-align: left;
   cursor: pointer;
   transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
-.answer-card:hover { transform: translateY(-3px); border-color: var(--light-blue); background: linear-gradient(145deg, rgba(73, 142, 199, .36), rgba(23, 46, 70, .92)); }
-.answer-card.is-selected { border-color: var(--yellow); background: linear-gradient(145deg, rgba(73, 142, 199, .46), rgba(23, 46, 70, .94)); box-shadow: 0 0 0 2px rgba(255, 202, 5, .18), 0 14px 32px rgba(23, 46, 70, .28); }
+.answer-card:hover, .answer-card.is-selected { transform: translateY(-2px); border-color: var(--light-blue); color: var(--navy); background: var(--progress-gradient); }
+.answer-card.is-selected { border-color: var(--yellow); box-shadow: 0 0 0 2px rgba(255, 202, 5, .18), 0 14px 32px rgba(23, 46, 70, .28); }
+.answer-card:is(:hover, .is-selected) .answer-title { color: var(--navy); }
+.answer-card:is(:hover, .is-selected) .answer-detail { color: rgba(23, 46, 70, .86); }
+.answer-card:is(:hover, .is-selected) .answer-mark { border-color: rgba(23, 46, 70, .35); color: var(--navy); background: rgba(239, 239, 239, .48); }
+.answer-card:is(:hover, .is-selected) .answer-radio { border-color: var(--navy); }
 .answer-card:focus-visible { outline-offset: 2px; }
 .answer-mark { display: grid; flex: 0 0 37px; width: 37px; height: 37px; margin-right: 13px; place-items: center; border: 1px solid rgba(141, 202, 255, .42); border-radius: 12px; color: var(--yellow); background: rgba(73, 142, 199, .16); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
 .answer-copy { display: block; min-width: 0; }
 .answer-title { display: block; margin-bottom: 5px; color: var(--white); font-size: clamp(12px, 1.12vw, 14px); font-weight: 800; line-height: 1.28; }
 .answer-detail { display: block; color: rgba(239, 239, 239, .68); font-size: clamp(11px, .98vw, 12px); line-height: 1.45; }
 .answer-radio { position: absolute; top: 12px; right: 12px; width: 17px; height: 17px; border: 1px solid rgba(141, 202, 255, .55); border-radius: 50%; }
-.answer-card.is-selected .answer-radio { border: 5px solid var(--yellow); background: var(--navy); }
+.answer-card.is-selected .answer-radio { border: 5px solid var(--navy); background: var(--yellow); }
 .quiz-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: clamp(19px, 3vh, 30px); }
 .button-secondary { border-color: rgba(141, 202, 255, .3); color: var(--white); background: rgba(23, 46, 70, .72); }
 .button-secondary:hover:not(:disabled) { border-color: var(--yellow); background: rgba(73, 142, 199, .24); }
 .button-secondary:disabled { cursor: not-allowed; opacity: .42; }
 .nav-hint { color: rgba(239, 239, 239, .55); font-size: 11px; }
 
-.result-screen { width: min(100%, 1050px); padding: 10px 0 5px; }
+.result-screen { width: min(100%, 1250px); padding: 10px 0 5px; }
 .result-topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: clamp(12px, 2vh, 20px); }
-.result-layout { display: grid; grid-template-columns: minmax(270px, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(24px, 5vw, 62px); }
-.result-visual { position: relative; display: grid; min-height: clamp(390px, 50vh, 500px); place-items: center; overflow: hidden; border: 1px solid rgba(141, 202, 255, .46); border-radius: 30px; background: linear-gradient(145deg, #EFEFEF, #8DCAFF); }
-.result-visual::before, .result-visual::after { position: absolute; border: 1px solid rgba(73, 142, 199, .3); border-radius: 50%; content: ""; }
-.result-visual::before { width: 78%; aspect-ratio: 1; }
-.result-visual::after { width: 58%; aspect-ratio: 1; border-style: dashed; }
-.result-glow { position: absolute; width: 50%; aspect-ratio: 1; border-radius: 50%; background: rgba(73, 142, 199, .2); filter: blur(40px); }
-.result-pokemon { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center; mix-blend-mode: multiply; filter: drop-shadow(0 17px 30px rgba(23, 46, 70, .12)); animation: bob 4s ease-in-out infinite; }
-.result-sticker { position: absolute; z-index: 2; right: 8%; bottom: 9%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 75px; height: 75px; border: 1px solid rgba(239, 239, 239, .7); border-radius: 50%; color: var(--navy); background: var(--yellow); box-shadow: 0 6px 22px rgba(23, 46, 70, .2); transform: rotate(9deg); }
-.result-sticker span { font-size: 7px; font-weight: 800; letter-spacing: .14em; }
-.result-sticker strong { font-family: "Ubuntu", system-ui, sans-serif; font-size: 19px; line-height: 1; }
-.result-fireworks { position: absolute; top: 7%; left: 5%; z-index: 0; width: 84px; height: 84px; object-fit: cover; object-position: left top; opacity: .42; mix-blend-mode: multiply; }
-.result-pokemon-name { margin: 0 0 3px; color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
-.result-main h1 { margin: 4px 0 8px; font-size: clamp(31px, 4vw, 48px); letter-spacing: -.05em; line-height: 1.05; }
-.result-description { margin-bottom: 14px; color: rgba(239, 239, 239, .78); font-size: 13px; line-height: 1.55; }
-.matched-car { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 104px; padding: 11px 13px 11px 16px; overflow: hidden; border: 1px solid rgba(239, 239, 239, .8); border-radius: 17px; background: linear-gradient(135deg, #EFEFEF, #8DCAFF); }
-.car-copy { position: relative; z-index: 1; }
-.car-label { color: var(--blue); font-size: 9px; }
-.car-copy h2 { margin: 5px 0 3px; color: var(--navy); font-family: "Ubuntu", system-ui, sans-serif; font-size: clamp(16px, 2vw, 21px); letter-spacing: -.025em; }
-.car-copy p { margin: 0; color: rgba(23, 46, 70, .72); font-size: 10px; }
-.matched-car img { flex: 0 0 45%; width: 45%; max-height: 92px; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 8px 10px rgba(23, 46, 70, .12)); }
+.result-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(30px, 5vw, 70px); }
+.result-art-column { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
+.result-visual { position: relative; height: clamp(420px, 54vh, 560px); overflow: hidden; isolation: isolate; border-radius: 26px; background: var(--progress-gradient); }
+.result-pokemon { position: absolute; inset: 5%; z-index: 2; width: 90%; height: 90%; object-fit: contain; object-position: center; animation: bob 4s ease-in-out infinite; }
+.result-fireworks { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.firework { position: absolute; width: clamp(46px, 6vw, 80px); height: auto; object-fit: contain; }
+.firework-one { top: 2%; left: 2%; }
+.firework-two { top: 2%; left: 50%; transform: translateX(-50%); }
+.firework-three { top: 2%; right: 2%; }
+.firework-four { bottom: 2%; left: 2%; }
+.firework-five { bottom: 2%; left: 50%; transform: translateX(-50%); }
+.firework-six { right: 2%; bottom: 2%; }
+.matched-car { display: grid; min-height: 190px; overflow: hidden; padding: 10px; place-items: center; border-radius: 22px; background: var(--progress-gradient); }
+.matched-car img { display: block; width: 100%; height: 170px; object-fit: contain; transform: scale(1.7); }
+.result-car-heading { margin-bottom: clamp(17px, 2vw, 24px); padding-bottom: 18px; border-bottom: 1px solid rgba(141, 202, 255, .3); }
+.car-model-name { margin: 9px 0 7px; font-size: clamp(34px, 4.2vw, 58px); letter-spacing: -.025em; line-height: 1; overflow-wrap: anywhere; }
+.car-label { color: var(--light-blue); font-size: 10px; }
+.car-note { margin: 0; color: rgba(239, 239, 239, .68); font-size: 12px; line-height: 1.45; }
+.result-pokemon-name { margin: 0 0 4px; color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.result-main h2 { margin: 0 0 10px; font-family: "Ubuntu", system-ui, sans-serif; font-size: clamp(27px, 3.2vw, 38px); letter-spacing: -.025em; line-height: 1.05; }
+.result-description { margin-bottom: 16px; color: rgba(239, 239, 239, .78); font-size: 13px; line-height: 1.55; }
+.result-main h1 { margin: 9px 0 7px; font-size: clamp(34px, 4.2vw, 58px); letter-spacing: -.025em; line-height: 1; }
 .ev-insight { display: flex; align-items: flex-start; gap: 12px; margin-top: 11px; padding: 12px 14px; border: 1px solid rgba(141, 202, 255, .32); border-radius: 15px; background: rgba(73, 142, 199, .18); }
 .insight-icon { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border-radius: 10px; color: var(--navy); background: var(--yellow); font-size: 15px; }
 .insight-label { margin: 1px 0 4px; color: var(--light-blue); font-size: 9px; }
@@ -225,6 +247,13 @@ h1, h2, p { margin-top: 0; }
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes pokeball-shake {
+  0%, 76%, 100% { transform: translateX(0) rotate(0); }
+  80% { transform: translateX(-2px) rotate(-5deg); }
+  84% { transform: translateX(2px) rotate(5deg); }
+  88% { transform: translateX(-1px) rotate(-3deg); }
+  92% { transform: translateX(1px) rotate(2deg); }
+}
 
 @media (min-width: 1500px) {
   #app { padding-right: max(94px, calc((100vw - 1300px) / 2)); padding-left: max(94px, calc((100vw - 1300px) / 2)); }
@@ -242,10 +271,11 @@ h1, h2, p { margin-top: 0; }
   .welcome-intro { max-width: 520px; margin-bottom: 16px; font-size: 14px; }
   .welcome-meta { margin-bottom: 19px; }
   .button-start { min-height: 50px; }
-  .welcome-art { min-height: clamp(235px, 40vh, 340px); margin-top: 0; }
+  .welcome-art { height: clamp(235px, 40vw, 300px); margin-top: 0; }
   .site-footer { font-size: 9px; }
   .quiz-screen { min-height: calc(100vh - 114px); padding: 14px 0; }
-  .progress-track { margin-bottom: 25px; }
+  .progress-track { margin-bottom: 6px; }
+  .question-pokeball { margin-bottom: 10px; }
   .answer-list { gap: 9px; }
   .answer-card { flex-direction: column; align-items: flex-start; justify-content: center; min-height: 138px; padding: 14px; }
   .answer-mark { margin: 0 0 9px; }
@@ -253,9 +283,11 @@ h1, h2, p { margin-top: 0; }
   .answer-title { font-size: 12px; }
   .answer-detail { font-size: 11px; }
   .result-screen { padding-top: 14px; }
-  .result-layout { grid-template-columns: minmax(210px, .78fr) minmax(0, 1.22fr); gap: 20px; }
-  .result-visual { min-height: 360px; }
-  .result-main h1 { font-size: 36px; }
+  .result-layout { grid-template-columns: 1fr; gap: 18px; }
+  .result-art-column { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-rows: 1fr; gap: 12px; }
+  .result-visual { height: clamp(240px, 68vw, 340px); min-height: 0; max-height: none; }
+  .matched-car { min-height: 0; padding: 8px; }
+  .matched-car img { height: clamp(130px, 35vw, 180px); }
   .result-description { font-size: 12px; }
 }
 
@@ -270,14 +302,16 @@ h1, h2, p { margin-top: 0; }
   .welcome-copy h1 { font-size: clamp(47px, 13.1vw, 59px); }
   .welcome-intro { font-size: 14px; line-height: 1.55; }
   .welcome-meta { gap: 8px 15px; font-size: 10px; }
-  .welcome-art { min-height: clamp(190px, 31vh, 250px); border-radius: 20px; }
-  .welcome-pokemon { width: 45%; height: 96%; }
+  .welcome-art { height: clamp(210px, 58vw, 250px); border-radius: 20px; }
+  .welcome-pokemon { width: 100%; height: 100%; }
   .site-footer { min-height: 20px; }
   .quiz-screen { min-height: calc(100svh - 99px); padding: 8px 0 10px; }
   .quiz-topline { grid-template-columns: 1fr 1fr 1fr; }
   .text-button { gap: 5px; font-size: 11px; }
   .question-count, .progress-label { font-size: 9px; letter-spacing: .1em; }
-  .progress-track { height: 8px; margin: 8px 0 21px; }
+  .progress-track { height: 8px; margin: 8px 0 6px; }
+  .question-pokeball { width: 36px; height: 36px; flex-basis: 36px; margin-bottom: 8px; }
+  .question-pokeball img { width: 36px; }
   .question-heading { margin-bottom: 16px; }
   .question-heading h2 { font-size: clamp(25px, 7.3vw, 34px); }
   .question-subtitle { font-size: 11px; }
@@ -294,18 +328,16 @@ h1, h2, p { margin-top: 0; }
   .result-screen { padding: 8px 0 2px; }
   .result-topline { margin-bottom: 9px; }
   .result-topline .eyebrow { font-size: 9px; }
-  .result-layout { grid-template-columns: 1fr; gap: 13px; }
-  .result-visual { min-height: clamp(250px, 36vh, 310px); max-height: 310px; border-radius: 22px; }
-  .result-sticker { right: 10%; bottom: 9%; width: 61px; height: 61px; }
-  .result-sticker strong { font-size: 16px; }
-  .result-sticker span { font-size: 6px; }
-  .result-main h1 { margin: 3px 0 4px; font-size: 32px; }
+  .result-layout { gap: 13px; }
+  .result-art-column { gap: 8px; }
+  .result-visual { height: clamp(230px, 70vw, 280px); border-radius: 20px; }
+  .matched-car { border-radius: 17px; }
+  .matched-car img { height: clamp(120px, 37vw, 160px); }
+  .result-car-heading { margin-bottom: 15px; padding-bottom: 12px; }
+  .result-main h1 { margin: 8px 0 6px; font-size: clamp(34px, 9vw, 42px); }
+  .result-main h2 { font-size: 27px; }
   .result-pokemon-name { font-size: 9px; }
   .result-description { margin-bottom: 9px; font-size: 11px; }
-  .matched-car { min-height: 82px; padding: 8px 11px 8px 13px; }
-  .matched-car img { max-height: 75px; }
-  .car-copy h2 { font-size: 17px; }
-  .car-copy p { font-size: 9px; }
   .ev-insight { margin-top: 8px; padding: 10px 11px; }
   .insight-tip { font-size: 9px; }
   .restart-button { margin-top: 8px; }
@@ -329,7 +361,7 @@ h1, h2, p { margin-top: 0; }
   .welcome-meta { gap: 8px 12px; margin-bottom: 11px; font-size: 10px; }
   .button-start { min-height: 42px; }
   .micro-copy { margin-top: 8px; font-size: 9px; }
-  .welcome-art { min-height: min(62vh, 250px); border-radius: 18px; }
+  .welcome-art { height: min(62vh, 250px); border-radius: 18px; }
   .quiz-screen { min-height: calc(100svh - 72px); padding: 4px 0; }
   .progress-track { margin: 6px 0 12px; }
   .question-heading { margin-bottom: 10px; }
@@ -342,19 +374,20 @@ h1, h2, p { margin-top: 0; }
   #app { padding-top: 0; padding-bottom: 8px; }
   .site-header { min-height: 64px; }
   .welcome-screen { min-height: calc(100vh - 82px); }
-  .welcome-art { min-height: 330px; }
+  .welcome-art { height: clamp(280px, 35vh, 360px); min-height: 0; }
   .quiz-screen { min-height: calc(100vh - 82px); padding-top: 4px; padding-bottom: 5px; }
   .progress-track { margin-bottom: 18px; }
   .question-heading { margin-bottom: 14px; }
   .answer-card { min-height: 104px; }
   .quiz-navigation { margin-top: 16px; }
-  .result-visual { min-height: 300px; }
-  .result-pokemon { height: 260px; }
+  .result-visual { height: 320px; min-height: 0; }
+  .matched-car { min-height: 190px; }
+  .matched-car img { height: 170px; }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
   .welcome-screen { min-height: calc(100svh - 96px); }
-  .welcome-art { min-height: min(62vh, 250px); }
+  .welcome-art { height: min(62vh, 250px); min-height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
