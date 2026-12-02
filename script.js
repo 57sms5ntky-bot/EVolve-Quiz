@@ -3,8 +3,7 @@ const pokemon = {
     name: "Squirtle",
     archetype: "Everyday Explorer",
     car: "BYD ATTO 3 EVO",
-    carImage: "assets/cars/atto-3.png",
-    pokemonImage: "assets/pokemon/squirtle.png",
+    resultImage: "assets/cars/Squirtle+car+auto 3 evo.png",
     description: "Practical, relaxed and suited to everyday drives.",
     carNote: "A confident companion for everyday journeys."
   },
@@ -12,8 +11,7 @@ const pokemon = {
     name: "Mudkip",
     archetype: "Versatile Adventurer",
     car: "BYD SEALION 7",
-    carImage: "assets/cars/sealion-7.png",
-    pokemonImage: "assets/pokemon/mudkip.png",
+    resultImage: "assets/cars/mudkip+car+sealion 7.png",
     description: "Flexible, adventurous and interested in technology.",
     carNote: "Made for a life that likes to keep its options open."
   },
@@ -21,8 +19,7 @@ const pokemon = {
     name: "Lapras",
     archetype: "Family Cruiser",
     car: "BYD SEALION 8 DM-i",
-    carImage: "assets/cars/sealion-8.png",
-    pokemonImage: "assets/pokemon/lapras.png",
+    resultImage: "assets/cars/lapras+car+sealion 8.png",
     description: "Values space, comfort and family journeys.",
     carNote: "A comfortable match for journeys together."
   }
@@ -246,16 +243,14 @@ function showResult() {
   const concern = questions[5].options[answers.concern].title;
   const confidence = questions[6].options[answers.confidence].title;
 
-  document.querySelector("#result-pokemon").src = match.pokemonImage;
-  document.querySelector("#result-pokemon").alt = match.name;
+  document.querySelector("#result-art").src = match.resultImage;
+  document.querySelector("#result-art").alt = `${match.name} with ${match.car}`;
   document.querySelector("#result-pokemon-name").textContent = match.name;
   document.querySelector("#result-title").textContent = match.archetype;
   document.querySelector("#result-description").textContent =
     `${match.description} For weekends, ${weekend.detail.toLowerCase()} With ${passenger.title.toLowerCase()} along, you prefer a ${experience.detail.toLowerCase()} drive. Usually ${distance.title.toLowerCase()} each week.`;
   document.querySelector("#result-car-name").textContent = match.car;
   document.querySelector("#result-car-note").textContent = match.carNote;
-  document.querySelector("#result-car").src = match.carImage;
-  document.querySelector("#result-car").alt = `${match.car} BYD car`;
   document.querySelector("#result-concern").textContent = `Your main EV concern: ${concern.toLowerCase()}.`;
   document.querySelector("#result-tip").textContent = guidance[confidence];
   showScreen(resultScreen);
