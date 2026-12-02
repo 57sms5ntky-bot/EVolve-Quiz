@@ -147,6 +147,7 @@ h1, h2, p { margin-top: 0; }
   min-width: 0;
   object-fit: contain;
   object-position: center bottom;
+  filter: drop-shadow(0 0 1.5px var(--white)) drop-shadow(0 0 6px rgba(255, 202, 5, .42)) drop-shadow(0 8px 10px rgba(23, 46, 70, .62));
 }
 
 .site-footer { justify-content: center; gap: 10px; min-height: 24px; color: rgba(239, 239, 239, .55); font-size: 10px; letter-spacing: .07em; }
@@ -167,14 +168,11 @@ h1, h2, p { margin-top: 0; }
   width: 40px;
   height: 40px;
   margin: 0 auto 12px;
-  overflow: hidden;
   place-items: start center;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 5px 16px rgba(7, 22, 38, .18);
+  background: transparent;
   animation: pokeball-shake 2.6s ease-in-out infinite;
 }
-.question-pokeball img { display: block; width: 40px; height: auto; transform: translateY(2px); }
+.question-pokeball img { display: block; width: 38px; height: auto; }
 .question-content { flex: 1; }
 .question-heading { margin-bottom: clamp(18px, 3vh, 28px); }
 .question-heading h2 { margin: 11px 0 5px; font-family: "Ubuntu", system-ui, sans-serif; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.1; }
@@ -218,9 +216,9 @@ h1, h2, p { margin-top: 0; }
 .result-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(30px, 5vw, 70px); }
 .result-art-column { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
 .result-visual { position: relative; height: clamp(420px, 54vh, 560px); overflow: hidden; isolation: isolate; border-radius: 26px; background: var(--progress-gradient); }
-.result-pokemon { position: absolute; inset: 5%; z-index: 2; width: 90%; height: 90%; object-fit: contain; object-position: center; animation: bob 4s ease-in-out infinite; }
+.result-pokemon { position: absolute; inset: 5%; z-index: 2; width: 90%; height: 90%; object-fit: contain; object-position: center; filter: drop-shadow(0 0 1.5px var(--white)) drop-shadow(0 0 6px rgba(255, 202, 5, .42)) drop-shadow(0 8px 10px rgba(23, 46, 70, .62)); animation: bob 4s ease-in-out infinite; }
 .result-fireworks { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
-.firework { position: absolute; width: clamp(46px, 6vw, 80px); height: auto; object-fit: contain; }
+.firework { position: absolute; width: clamp(42px, 6vw, 80px); height: auto; object-fit: contain; filter: brightness(1.25) contrast(1.15) drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 5px rgba(255, 202, 5, .75)); }
 .firework-one { top: 2%; left: 2%; }
 .firework-two { top: 2%; left: 50%; transform: translateX(-50%); }
 .firework-three { top: 2%; right: 2%; }
