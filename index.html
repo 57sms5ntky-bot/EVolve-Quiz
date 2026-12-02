@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172E46">
+  <meta name="description" content="Discover the electric driving experience that fits your lifestyle.">
+  <title>EVolve into Electric | Lifestyle Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="EVolve into Electric home">
+        <img src="assets/branding/logo.png" alt="EVolve into Electric">
+      </a>
+      <span class="header-tag"><span class="status-dot"></span> YOUR ELECTRIC ADVENTURE</span>
+    </header>
+
+    <section id="welcome-screen" class="screen welcome-screen" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> LIFESTYLE × ELECTRIC DRIVE</p>
+        <h1 id="welcome-title">Find your<br><span>electric</span> side.</h1>
+        <p class="welcome-intro">Your lifestyle has a spark. Answer a few quick questions and discover the drive, personality and electric experience that fit you best.</p>
+        <div class="welcome-meta">
+          <span><span class="meta-icon">✦</span> 7 quick questions</span>
+          <span><span class="meta-icon">↗</span> Your personal match</span>
+        </div>
+        <button id="start-button" class="button button-primary button-start" type="button">
+          Start Quiz <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="micro-copy">No wrong answers. Just your kind of electric.</p>
+      </div>
+      <div class="welcome-art" role="group" aria-label="A group of three characters">
+        <img class="welcome-pokemon welcome-squirtle" src="assets/pokemon/squirtle.png" alt="Squirtle" fetchpriority="high">
+        <img class="welcome-pokemon welcome-mudkip" src="assets/pokemon/mudkip.png" alt="Mudkip" fetchpriority="high">
+        <img class="welcome-pokemon welcome-lapras" src="assets/pokemon/lapras.png" alt="Lapras" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen" aria-labelledby="question-title" hidden>
+      <div class="quiz-topline">
+        <button id="exit-button" class="text-button" type="button" aria-label="Return to welcome screen">← <span>Home</span></button>
+        <p id="question-count" class="question-count">QUESTION 1 <span>/ 7</span></p>
+        <div class="progress-label" aria-hidden="true"><span id="progress-value">14%</span></div>
+      </div>
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Quiz progress"
+        aria-valuemin="0"
+        aria-valuemax="7"
+        aria-valuenow="1"
+        id="progress-track">
+        <span id="progress-fill"></span>
+      </div>
+      <div class="question-content" id="question-content" aria-live="polite">
+        <div class="question-heading">
+          <p id="question-kicker" class="eyebrow"><span class="eyebrow-line"></span> YOUR LIFESTYLE</p>
+          <h2 id="question-title"></h2>
+          <p id="question-subtitle" class="question-subtitle"></p>
+        </div>
+        <div id="answer-list" class="answer-list"></div>
+      </div>
+      <nav class="quiz-navigation" aria-label="Quiz navigation">
+        <button id="back-button" class="button button-secondary" type="button">← <span>Back</span></button>
+        <span class="nav-hint">Choose one answer to continue</span>
+        <button id="next-button" class="button button-primary" type="button" disabled>
+          <span id="next-label">Next</span> <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+      </nav>
+    </section>
+
+    <section id="result-screen" class="screen result-screen" aria-labelledby="result-title" hidden>
+      <div class="result-topline">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR ELECTRIC MATCH</p>
+        <button id="restart-button-top" class="text-button" type="button">↻ <span>Start over</span></button>
+      </div>
+      <div class="result-layout">
+        <div class="result-visual">
+          <div class="result-glow"></div>
+          <img id="result-pokemon" class="result-pokemon" alt="">
+          <div class="result-sticker"><span>YOUR</span><strong>match</strong><span>FOUND!</span></div>
+          <img id="result-fireworks" class="result-fireworks" src="assets/branding/fireworks.png" alt="" aria-hidden="true">
+        </div>
+        <div class="result-main">
+          <p id="result-pokemon-name" class="result-pokemon-name"></p>
+          <h1 id="result-title"></h1>
+          <p id="result-description" class="result-description"></p>
+          <div class="matched-car">
+            <div class="car-copy">
+              <span class="car-label">YOUR BYD MATCH</span>
+              <h2 id="result-car-name"></h2>
+              <p id="result-car-note"></p>
+            </div>
+            <img id="result-car" alt="">
+          </div>
+          <div class="ev-insight">
+            <div class="insight-icon" aria-hidden="true">⚡</div>
+            <div>
+              <p class="insight-label">YOUR EV OUTLOOK</p>
+              <p id="result-concern" class="insight-concern"></p>
+              <p id="result-tip" class="insight-tip"></p>
+            </div>
+          </div>
+          <button id="restart-button" class="button button-primary restart-button" type="button">↻ <span>Take the quiz again</span></button>
+        </div>
+      </div>
+      <p class="result-footnote">Your answers are just for fun and stay right here.</p>
+    </section>
+
+    <footer class="site-footer">
+      <span>EVolve into Electric</span><span class="footer-divider">•</span><span>Find your next move</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
